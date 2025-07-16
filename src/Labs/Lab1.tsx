@@ -46,12 +46,12 @@ tag to tell browsers to render the gaps.
     <li>Serve and enjoy!</li>
   </ol>
   My favorite recipe:
-  How to make pizza
+  How to make Fried Potatoes
   <ol id="wd-your-favorite-recipe">
-    <li>take dough. </li>
-    <li>make it as a circle.</li>
-    <li>Add the mozzarella cheese .</li>
-    <li>Add tomato sauce and cook it in the oven.</li>
+    <li>Cut the Patotoes in your favorite shape. </li>
+    <li>Pour some oil in a frying pan.</li>
+    <li>Add the Potatoes in the pan .</li>
+    <li>Add recommended spices and fry it for 10 min.</li>
     <li>Serve and enjoy!</li>
   </ol>
 
@@ -66,11 +66,11 @@ My favorite books (in no particular order)
 </ul>
 Your favorite books (in no particular order)
 <ul id="wd-your-books">
-  <li>batman</li>
-  <li>superman</li>
-  <li>joker</li>
-  <li>Greenlantern</li>
-  <li>wonderwomen</li>
+  <li>Harry Potter</li>
+  <li>Hunger Games</li>
+  <li>Twilight</li>
+  <li>Game of Thrones</li>
+  <li>Lord of the Rings</li>
 </ul>
 </div>
 
@@ -107,45 +107,45 @@ Your favorite books (in no particular order)
             </tr>
             <tr>
               <td>Q4</td>
-              <td>java</td>
-              <td>2/4/21</td>
+              <td>React</td>
+              <td>2/24/21</td>
               <td>85</td>
             </tr>
             <tr>
               <td>Q5</td>
-              <td>mobileapp</td>
-              <td>1/1/21</td>
-              <td>80</td>
-            </tr>
-            <tr>
-              <td>Q6</td>
-              <td>c++</td>
-              <td>4/20/21</td>
+              <td>Node.js</td>
+              <td>3/3/21</td>
               <td>90</td>
             </tr>
             <tr>
+              <td>Q6</td>
+              <td>Express.js</td>
+              <td>3/10/21</td>
+              <td>95</td>
+            </tr>
+            <tr>
               <td>Q7</td>
-              <td>DBMS</td>
-              <td>3/1/21</td>
-              <td>80</td>
+              <td>MongoDB</td>
+              <td>3/17/21</td>
+              <td>85</td>
             </tr>
             <tr>
               <td>Q8</td>
-              <td>A.i</td>
-              <td>3/4/21</td>
-              <td>99</td>
+              <td>GraphQL</td>
+              <td>3/24/21</td>
+              <td>90</td>
             </tr>
             <tr>
               <td>Q9</td>
-              <td>softwareengineering</td>
-              <td>1/3/21</td>
-              <td>91</td>
+              <td>TypeScript</td>
+              <td>3/31/21</td>
+              <td>95</td>
             </tr>
             <tr>
               <td>Q10</td>
-              <td>Algo</td>
-              <td>11/07/21</td>
-              <td>77</td>
+              <td>Testing</td>
+              <td>4/7/21</td>
+              <td>85</td>
             </tr>
             <tr> ... </tr>
           </tbody>

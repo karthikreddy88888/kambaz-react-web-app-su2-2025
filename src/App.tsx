@@ -1,22 +1,22 @@
 import Kambaz from './Kambaz';
-import { HashRouter, Link, Route, Routes } from "react-router-dom";
-import { Labs } from './Labs';
+import { Labs } from './Labs/index.tsx';
+import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
+
 
 function App() {
   return (
   <HashRouter>
     <div>
-      { <h1>Karthik L, Sec1</h1> }
-  
-        <br />
-        <Link to="/Kambaz">
-          <button>Login Kambaz</button>
-        </Link>
+      <div style={{ marginLeft: '160px', padding: '20px' }}>
+      { <h1>Karthik L - Sec 1</h1> }
+      </div>
       <Routes>
-        <Route path="Labs/*" element={<Labs />} />
+         <Route path="/" element={<Navigate to="/Kambaz" />} />
+      <Route path="Labs/*" element={<Labs />} />
       <Route path="Kambaz/*" element={<Kambaz />} />
       </Routes>
     </div>
+  
   </HashRouter>
   )
 }
