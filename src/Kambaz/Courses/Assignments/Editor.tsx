@@ -1,11 +1,44 @@
-import { Link } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
+import { useSelector, useDispatch } from "react-redux";
+import { useState, useEffect } from "react";
+import { addAssignment, updateAssignment } from "./reducer";
 
 export default function AssignmentEditor() {
+  const { cid, aid } = useParams();
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const assignments = useSelector((state: any) => state.assignmentsReducer.assignments);
+  const existingAssignment = assignments.find((a: any) => a._id === aid);
+  const [assignment, setAssignment] = useState(
+    existingAssignment || {
+      title: "",
+      description: "",
+      points: 100,
+      due: "",
+      availableFrom: "",
+      availableUntil: "",
+      course: cid,
+    }
+  );
+  useEffect(() => {
+    if (!existingAssignment && aid !== "new") {
+      navigate(`/Kambaz/Courses/${cid}/Assignments`);
+    }
+  }, [existingAssignment, aid, cid, navigate]);
+
+  const handleSave = () => {
+    if (existingAssignment) {
+      dispatch(updateAssignment(assignment));
+    } else {
+      dispatch(addAssignment(assignment));
+    }
+    navigate(`/Kambaz/Courses/${cid}/Assignments`);
+  };
   return (
     <div id="wd-assignments-editor" className="container mt-5">
       
-      <p className="mb-4 fs-5">
-        <strong>CS5610</strong> &gt; Assignments 
+     <p className="mb-4 fs-5">
+        <strong>{cid}</strong> &gt; Assignments &gt; {assignment ? assignment.title : "Unknown Assignment"}
       </p>
 
       
@@ -14,14 +47,17 @@ export default function AssignmentEditor() {
         <label htmlFor="wd-name" className="form-label">
           <strong>Assignment Name</strong>
         </label>
-        <input id="wd-name" className="form-control" defaultValue="A1" />
+        <input id="wd-name" className="form-control" defaultValue={assignment?.title}
+         onChange={(e) => setAssignment({ ...assignment, title: e.target.value })} />
       </div>
+
       <div className="row mb-3">
           <textarea
             id="wd-description"
             className="form-control"
             rows={12}
             defaultValue={`The assignment is available online.\nSubmit a link to the landing page of your Web application running on Netlify.\n\nThe landing page should include the following:\n- Your full name and section\n- Links to each of the lab assignments\n- Link to the Kanbas application\n- Links to all relevant source code repositories\n\nThe Kanbas application should include a link to navigate back to the landing page.`}
+             onChange={(e) => setAssignment({ ...assignment, description: e.target.value })}
           ></textarea>
         </div>
 
@@ -33,7 +69,8 @@ export default function AssignmentEditor() {
             id="wd-points"
             type="number"
             className="form-control w-50 ms-2"
-            defaultValue={100}
+            defaultValue= {assignment?.points || 100}
+             onChange={(e) => setAssignment({ ...assignment, points: e.target.value })}
           />
         </div>
 
@@ -161,18 +198,21 @@ export default function AssignmentEditor() {
             <div className="row mb-3">
                 <div className="col-md-12">
                   <label htmlFor="wd-due-date" className="form-label"><strong>Due</strong></label>
-                  <input id="wd-due-date" type="date" className="form-control" defaultValue="2024-05-13" />
+                  <input id="wd-due-date" type="date" className="form-control" defaultValue={assignment?.due}
+                    onChange={(e) => setAssignment({ ...assignment, due: e.target.value })} />
                 </div>
               </div>
             
               <div className="row">
                 <div className="col-md-6">
                   <label htmlFor="wd-available-from" className="form-label"><strong>Available from</strong></label>
-                  <input id="wd-available-from" type="date" className="form-control" defaultValue="2024-05-06" />
+                  <input id="wd-available-from" type="date" className="form-control" defaultValue={assignment?.availableFrom}
+                  onChange={(e) => setAssignment({ ...assignment, availableFrom: e.target.value })} />
                 </div>
                 <div className="col-md-6">
                   <label htmlFor="wd-available-until" className="form-label"><strong>Until</strong></label>
-                  <input id="wd-available-until" type="date" className="form-control" defaultValue="2024-05-20" />
+                  <input id="wd-available-until" type="date" className="form-control" defaultValue={assignment?.availableUntil}
+                  onChange={(e) => setAssignment({ ...assignment, availableUntil: e.target.value })} />
                 </div>
               </div>
             </div>
@@ -182,18 +222,8 @@ export default function AssignmentEditor() {
 
      
         <div className="d-flex justify-content-end">
-          <Link
-            to="/Kambaz/Courses/1234/Assignments"
-            className="btn btn-secondary me-2"
-          >
-            Cancel
-          </Link>
-          <Link
-            to="/Kambaz/Courses/1234/Assignments"
-            className="btn btn-primary"
-          >
-            Save
-          </Link>
+          <Link to={`/Kambaz/Courses/${cid}/Assignments`} className="btn btn-secondary me-2">Cancel</Link>
+          <button type="button" onClick={handleSave} className="btn btn-primary">Save</button>
         </div>
       </form>
     </div>
