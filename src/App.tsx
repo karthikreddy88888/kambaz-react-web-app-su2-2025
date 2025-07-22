@@ -1,3 +1,5 @@
+import store from "./Kambaz/store";
+import { Provider } from "react-redux";
 import Kambaz from './Kambaz';
 import { Labs } from './Labs/index.tsx';
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
@@ -6,9 +8,11 @@ import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
 function App() {
   return (
   <HashRouter>
+     <Provider store={store}>
+
     <div>
       <div style={{ marginLeft: '160px', padding: '20px' }}>
-      { <h1>Karthik L - Sec 1</h1> }
+      { <h1>Karthik L Sect-01</h1> }
       </div>
       <Routes>
          <Route path="/" element={<Navigate to="/Kambaz" />} />
@@ -16,7 +20,7 @@ function App() {
       <Route path="Kambaz/*" element={<Kambaz />} />
       </Routes>
     </div>
-  
+     </Provider>
   </HashRouter>
   )
 }
